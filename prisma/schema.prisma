@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Alumno {
+  id         Int     @id @default(autoincrement()) @db.UnsignedInt
+  dni        String  @unique @db.VarChar(20)
+  apellido   String  @db.VarChar(100)
+  nombre     String  @db.VarChar(100)
+  sinAula    Boolean @default(true)
+  descartado Boolean @default(false)
+
+  @@map("alumno")
+}
+
+model Curso {
+  id             Int    @id @default(autoincrement()) @db.UnsignedInt
+  nombreAula     String @unique @db.VarChar(50)
+  cantidadSillas Int    @db.UnsignedInt
+
+  @@map("curso")
+}
+
+model AsignacionCursoAlumno {
+  id       Int @id @default(autoincrement()) @db.UnsignedInt
+  idAlumno Int @unique @db.UnsignedInt
+  idCurso  Int @db.UnsignedInt
+
+  @@index([idCurso], name: "idx_asignacion_curso")
+  @@map("AsignacionCursoAlumno")
+}
