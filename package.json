@@ -1,0 +1,22 @@
+{
+  "name": "sorteo-aulas-backend",
+  "version": "1.0.0",
+  "description": "Backend API en Node.js, Express y Prisma para sorteo aleatorio de alumnos a aulas",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:pull": "prisma db pull"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "prisma": "^5.22.0"
+  }
+}
